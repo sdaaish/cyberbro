@@ -11,9 +11,8 @@ logger = logging.getLogger(__name__)
 
 # Emojis prefixed to each result link label, mirroring the per-engine icon
 # convention used in templates/index.html (engineIcons).
-_IOC_EMOJI = "🧷"
+_IOC_EMOJI = "❗"
 _NOTE_EMOJI = "📝"
-
 
 class DFIRIrisEngine(BaseEngine):
     @property
@@ -99,7 +98,7 @@ class DFIRIrisEngine(BaseEngine):
         return [i["case_id"] for i in data["data"]]
 
     def _analyze_legacy(self, observable: Observable, dfir_iris_url: str) -> dict[str, Any] | None:
-        """Query the legacy DFIR-IRIS API (v2.0.5 up to v2.4.29), which exposes a
+        """Query the legacy DFIR-IRIS API (up to v2.4.29), which exposes a
         single POST /search endpoint per search type (ioc, notes)."""
         try:
             ioc_body = self._build_search_body(observable, "ioc")

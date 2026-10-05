@@ -115,7 +115,7 @@ def test_analyze_success_ipv4_with_credentials(secrets_with_both_keys, ipv4_obse
         assert any(f"cid={cid}" in link["url"] for link in result["links"])
     # Verify labels carry the IOC emoji bling with the CaseID
     for link in result["links"]:
-        assert link["label"].startswith("🧷 CaseID: ")
+        assert link["label"].startswith("❗ CaseID: ")
 
 
 @responses.activate
@@ -474,9 +474,9 @@ def test_create_export_row_with_data(secrets_with_both_keys):
     analysis_result = {
         "reports": 3,
         "links": [
-            {"url": "https://dfir-iris.example.com/case/ioc?cid=1", "label": "🧷 CaseID: 1"},
-            {"url": "https://dfir-iris.example.com/case/ioc?cid=2", "label": "🧷 CaseID: 2"},
-            {"url": "https://dfir-iris.example.com/case/ioc?cid=3", "label": "🧷 CaseID: 3"},
+            {"url": "https://dfir-iris.example.com/case/ioc?cid=1", "label": "❗ CaseID: 1"},
+            {"url": "https://dfir-iris.example.com/case/ioc?cid=2", "label": "❗ CaseID: 2"},
+            {"url": "https://dfir-iris.example.com/case/ioc?cid=3", "label": "❗ CaseID: 3"},
         ],
     }
 
@@ -776,8 +776,8 @@ def test_analyze_v3_success_uses_get_and_api_v2_search(secrets_v3, ipv4_observab
 
     mock_resp = {
         "data": [
-            {"ioc_id": 21, "ioc_name": "1.2.3.44", "case_id": 5, "type": "ioc"},
-            {"ioc_id": 15, "ioc_name": "1.2.3.44", "case_id": 3, "type": "ioc"},
+            {"ioc_id": 21, "ioc_name": "192.168.1.1", "case_id": 5, "type": "ioc"},
+            {"ioc_id": 15, "ioc_name": "192.168.1.1", "case_id": 3, "type": "ioc"},
         ],
         "pagination": {"total": 2, "page": 1, "per_page": 25, "total_pages": 1},
     }
@@ -834,7 +834,7 @@ def test_analyze_v3_search_notes_enabled_requests_both_types(secrets_v3, ipv4_ob
     assert any("case/3/notes/1" in link for link in links)
     # Verify labels carry the type-specific emoji bling with the CaseID
     labels_by_url = {link["url"]: link["label"] for link in result["links"]}
-    assert labels_by_url[f"{secrets_v3.dfir_iris_url}/case/5/iocs/21"] == "🧷 CaseID: 5"
+    assert labels_by_url[f"{secrets_v3.dfir_iris_url}/case/5/iocs/21"] == "❗ CaseID: 5"
     assert labels_by_url[f"{secrets_v3.dfir_iris_url}/case/3/notes/1"] == "📝 CaseID: 3"
 
 
